@@ -1,0 +1,7 @@
+// Papers known by a nickname, a code or a title that only a preprint server holds.
+import test from "node:test"; import assert from "node:assert/strict";
+import { codesIn, nickname, preprintOf } from "../src/topic.js";
+test("a nickname leads to one paper", () => { for (const [q, id] of [["Who wrote the PageRank paper?", "10.1016/s0169-7552(98)00110-x"], ["When did the Black-Scholes paper come out?", "10.1086/260062"], ["Citation for the RSA paper please", "10.1145/359340.359342"], ["Which paper showed the first picture of a black hole?", "10.3847/2041-8213/ab0ec7"]]) assert.equal(nickname(q)?.doi, id, q); assert.equal(nickname("Who wrote the Adam paper?")?.arxiv, "1412.6980"); });
+test("ordinary words are not nicknames", () => { for (const q of ["Is a gravitational wave the same as a gravity wave?", "Papers on bitcoin mining energy use", "Which study tested clip placement after polypectomy?", "Adam Smith's paper on trade"]) assert.equal(nickname(q), null, q); });
+test("a known preprint title gives its number, a longer title does not", () => { assert.equal(preprintOf("Proximal Policy Optimization Algorithms"), "1707.06347"); assert.equal(preprintOf("Proximal Policy Optimization Algorithms: A Survey"), null); });
+test("codes that a paper must name", () => { assert.deepEqual(codesIn("Was the LK-99 claim repeated?"), ["LK-99"]); assert.deepEqual(codesIn("Does COVID-19 vaccination cause myocarditis?"), []); });

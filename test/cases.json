@@ -1,0 +1,136 @@
+{
+ "cases": [
+  {
+   "route": "/v1/paper",
+   "query": "Has \"Stimulus-triggered fate conversion of somatic cells into pluripotency\" been retracted?",
+   "must": [
+    "has been retracted",
+    "10\\.1038/nature12968"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Who wrote the paper with doi 10.1038/171737a0, and when?",
+   "must": [
+    "Molecular structure of nucleic acids",
+    "1953"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Who are the first and last authors of \"Highly accurate protein structure prediction with AlphaFold\"?",
+   "must": [
+    "Jumper",
+    "Hassabis"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Verify a citation: \"Highly accurate protein structure prediction with AlphaFold\" (Jumper, 2021), given as Science.",
+   "must": [
+    "journal is wrong",
+    "Nature"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Find \"Quantum teleportation of refrigerator magnets in lunar kitchens\".",
+   "status": "not_found",
+   "must": [
+    "No paper titled"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "\"Attention is all you need\": authors and year?",
+   "must": [
+    "Vaswani",
+    "2017"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Search the literature for vaccine / autism: Wakefield, Lancet, 1998. Give the title.",
+   "must": [
+    "Ileal-lymphoid",
+    "retracted"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "What is the DOI of \"Deep learning\" by LeCun in Nature, 2015?",
+   "must": [
+    "10\\.1038/nature14539"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Has the Lancet paper \"Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children\" been retracted?",
+   "must": [
+    "^It has been retracted",
+    "Wakefield",
+    "s0140-6736\\(97\\)11096-0"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Look up \"Visfatin: a protein secreted by visceral fat that mimics the effects of insulin\". Is it still in good standing?",
+   "must": [
+    "^It has been retracted",
+    "10\\.1126/science\\.1097243"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "arXiv 1706.03762 title and authors",
+   "must": [
+    "Ashish Vaswani",
+    "Attention Is All You Need",
+    "2017"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Find the original CRISPR-Cas9 genome editing paper by Doudna and Charpentier",
+   "must": [
+    "Jinek|Doudna"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Verify a citation: \"Comment on \"A bacterium that can grow by using arsenic instead of phosphorus\"\" (Benner, 2011), given as Nature.",
+   "must": [
+    "Benner",
+    "science\\.1201304",
+    "journal is wrong"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Jumper et al. 2021 protein structure prediction: full citation please",
+   "must": [
+    "s41586-021-03819-2"
+   ]
+  },
+  {
+   "route": "/v1/paper",
+   "query": "Has Wakefield's 1998 Lancet paper on MMR been retracted?",
+   "must": [
+    "retracted",
+    "Ileal-lymphoid",
+    "S0140-6736\\(97\\)11096-0"
+   ]
+  }
+ ],
+ "changed": [
+  {
+   "route": "/v1/paper",
+   "query": "Has \"Stimulus-triggered fate conversion of somatic cells into pluripotency\" been retracted?",
+   "from": "etract",
+   "to": "eview",
+   "must": [
+    "No retraction or correction"
+   ]
+  }
+ ]
+}

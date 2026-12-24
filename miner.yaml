@@ -1,0 +1,93 @@
+version: "1"
+kind: miner
+slug: paper-slip
+protocol: generic
+name: "Paper Slip: find a paper, check a citation, see if it was retracted"
+description: >-
+  Finds one scholarly paper from a title, DOI, PMID or a half-remembered citation (author, journal, year, subject),
+  checks whether a reference is right and which part is wrong, names first and last author, and reports retractions,
+  corrections and expressions of concern. Also lists the main or newest papers on a subject. Read from Europe PMC
+  (PubMed and preprints), Crossref and arXiv. When nothing matches it says so and does not supply a paper. A language
+  model may complete the answer from what was read. A wording that adds a figure found neither in the record nor in
+  the question, or that contradicts the record, is discarded for the plain sentence. details.method says which one was
+  used.
+base_url: https://telegraph-m9-papers.swiftbotlab.workers.dev
+auth:
+  type: none
+docs:
+  website: https://telegraph-m9-papers.swiftbotlab.workers.dev
+  repository: https://github.com/swiftbotlabs/paper-slip
+rate_limit_per_sec: 10
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+endpoints:
+  - path: /v1/paper
+    external_path: /v1/paper
+    method: GET
+    description: >-
+      The paper that matches the question: title, authors, journal, year, DOI, PMID, abstract, citation count, and its
+      retraction or correction status.
+    intents: [ACADEMIC_SEARCH_GENERAL]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full question in plain language, kept word for word, with every name, number, date, address or hash it holds. Example: Has \"JQ1 suppresses tumor growth via PTEN/PI3K/AKT pathway in endometrial cancer\" been retracted?"
+# Request and answer shapes, and where each field sits
+input_schema:
+  type: object
+  properties:
+    query:
+      type: string
+      description: The full question in plain language, word for word.
+  required:
+  - query
+output_schema:
+  type: object
+  properties:
+    paper_titles:
+      type: array
+      description: Titles of the papers found, best match first
+      items:
+        type: string
+    dois:
+      type: array
+      description: Their DOIs, in the same order
+      items:
+        type: string
+    answer:
+      type: string
+      description: The answer in one to three plain sentences, verdict first.
+    status:
+      type: string
+      description: ok, not_found, bad_input or error
+    confidence:
+      type: number
+      description: 0 to 1
+  required:
+  - answer
+intent_mapping:
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /v1/paper
+    input:
+      query:
+        from: question
+        how: The user's complete question, copied word for word from its first word to its last, with every name, number,
+          date, address, hash and stated fact. Do not shorten, summarise or rephrase it.
+    output:
+      paper_titles:
+        path: paper_titles
+      dois:
+        path: dois
+      answer:
+        path: answer
+# End of shapes
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    reason_field: answer
+  supported_intents:
+    - ACADEMIC_SEARCH_GENERAL

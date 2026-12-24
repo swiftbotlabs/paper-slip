@@ -1,0 +1,1 @@
+{"type": "module", "private": true, "name": "paper-slip", "scripts": {"test": "node --test test/*.test.mjs"}}

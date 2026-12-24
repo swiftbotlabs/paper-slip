@@ -1,0 +1,2 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { noticed } from "../src/core.js";
+test("of two retraction notices the latest is given first", () => { assert.equal(noticed(["J Test. 2011 May 1;5(1):9. doi: 10.1/a", "J Test. 2018 Jan 2;12(1):3. doi: 10.1/b"]), " (J Test. 2018 Jan 2;12(1):3. doi: 10.1/b; an earlier notice appeared in 2011)"); assert.equal(noticed(["J Test. 2011;5:9"]), " (J Test. 2011;5:9)"); assert.equal(noticed(undefined), ""); });
